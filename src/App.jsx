@@ -22,6 +22,12 @@ const founders = [
     credential: "Was in that movie you saw",
     id: 3,
   },
+  {
+    name: "Ahmed Tarek",
+    title: "KING",
+    credential: "One Man Army",
+    id: 4,
+  },
 ];
 
 const App = () => {
@@ -36,20 +42,16 @@ const App = () => {
       </main>
       <h2>Our Founders</h2>
       <ul>
-        <FoundersLI
-          name="Elizabeth Holmes"
-          title="CEO"
-          credential="MBA from SuperLegit University"
-        />
-
-        <li>
-          <h3>Sam Bankman-Fried: CFO</h3>
-          <p>CPA from TotallyReal State</p>
-        </li>
-        <li>
-          <h3>Matt Damon: CMO</h3>
-          <p>Was in that Movie You saw</p>
-        </li>
+        {founders.map((founder) => {
+          return (
+            <FoundersLI
+              name={founder.name}
+              title={founder.title}
+              credential={founder.credential}
+              key={founder.id}
+            />
+          );
+        })}
       </ul>
     </>
   );
